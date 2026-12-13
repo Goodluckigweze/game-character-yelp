@@ -1,18 +1,24 @@
+#!/usr/bin/env python3
+"""One-line Yelp review from a game character about how you play."""
+
 import os
 
-# The rating is the joke: 5 stars from a character with only 3 lives.
 LINE = (
-    "5 stars, which is 2 more lives than I have: Leo spent all 3 of mine "
-    "walking me into the same spike pit, said sorry to the screen, and "
-    "I would queue up again."
+    "1 star: Maya left me paused nose-to a cave wall for 9 days, sword drawn. "
+    "Update: she returned, killed the dragon in 40 seconds, cried at my cutscene. "
+    "5 stars, abandon me again."
 )
 
 
-def main():
-    assert len(LINE) <= 199, len(LINE)
+def main() -> None:
+    assert len(LINE) <= 199, f"line too long: {len(LINE)} chars"
+    assert LINE.isascii(), "line must be pure ASCII"
+    assert "\n" not in LINE, "line must be a single line"
+
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="ascii") as f:
+    with open("/output/entry.txt", "w", encoding="ascii", newline="\n") as f:
         f.write(LINE + "\n")
+
     print(LINE)
 
 
